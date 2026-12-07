@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
 
 <meta charset="UTF-8">
@@ -19,11 +19,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#FFF4EA">
 <link rel="icon" id="favicon-link" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Pirata+One&family=Poppins:wght@400;500;600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 /* Color de acento y tipografías */
@@ -356,6 +356,40 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .demo-pill a+a{background:rgba(255,255,255,.14);}
 .demo-pill button{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1rem;line-height:1;cursor:pointer;}
 @media (max-width:420px){.demo-pill span{display:none;}}
+
+/* ═══════════ TEMA COLORIDO (bolsas y accesorios llenos de color) ═══════════ */
+:root{--serif:'Fredoka','Baloo 2',system-ui,sans-serif;--gothic:'Pacifico','Fredoka',cursive;--sans:'Nunito',system-ui,sans-serif;
+  --c1:#FF2E93;--c2:#FF8A00;--c3:#FFD60A;--c4:#00C2D1;--c5:#8B5CF6;--red:#FF2E93;--red-dark:#C2126B;--gold:#FFD60A;
+  --vivo:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 55%,var(--c4) 78%,var(--c5) 100%);
+  --vivo-btn:linear-gradient(120deg,var(--c1),var(--c2));}
+[data-theme="light"]{--bg:#FFF4EA;--bg2:#FFFFFF;--bg3:#FFE7F2;--card:#ffffff;--card2:#FFF9F3;--text:#2B1240;--text2:#2B1240;--muted:#8A6F86;--muted2:#6E4F6B;--border:rgba(139,92,246,.14);--border2:rgba(255,46,147,.28);
+  --amb-a:rgba(255,46,147,.30);--amb-b:rgba(0,194,209,.26);--amb-c:rgba(255,214,10,.32);--glass:rgba(255,255,255,.62);}
+[data-theme="dark"]{--bg:#1B0B2E;--bg2:#261040;--bg3:#33165A;--card:#261040;--card2:#33165A;--text:#FFF1FA;--text2:#FFFFFF;--muted:#B79BCB;--muted2:#D9C2EA;--border:rgba(255,255,255,.12);--border2:rgba(255,46,147,.4);
+  --amb-a:rgba(255,46,147,.38);--amb-b:rgba(0,194,209,.26);--amb-c:rgba(255,138,0,.28);}
+body{font-weight:500;}
+.gothic-brand,[data-theme="light"] .gothic-brand{font-family:var(--gothic);font-weight:400;letter-spacing:0;background:var(--vivo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(43,18,64,.18));}
+.section-hd h2{font-weight:700;text-transform:none;letter-spacing:0;font-size:1.8rem;}
+.section-hd h2::after{content:"";display:block;width:64px;height:6px;border-radius:6px;margin-top:6px;background:var(--vivo);}
+.price-retail{font-weight:700;color:var(--c1);font-size:1.15rem;}
+[data-theme="dark"] .price-retail{color:#FF7DBE;}
+.card-name{font-weight:700;font-size:.8rem;}
+.ticker{background:var(--vivo);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);}
+.buy-btn,.caps-banner-link{background:var(--vivo-btn);color:#fff;box-shadow:0 6px 18px rgba(255,46,147,.35);letter-spacing:.06em;}
+.cat-chip,.filter-chip{font-family:var(--serif);font-size:.72rem;font-weight:600;letter-spacing:.02em;text-transform:none;border-radius:999px;}
+.cat-chip:active,.cat-chip.active,.filter-chip.active,.size-btn.sel,.slick-brand-card.active{background:var(--vivo-btn)!important;border-color:transparent!important;color:#fff!important;}
+.cat-chip:nth-child(5n+2).active{background:linear-gradient(120deg,var(--c4),var(--c5))!important;}
+.cat-chip:nth-child(5n+3).active{background:linear-gradient(120deg,var(--c2),var(--c3))!important;color:#2B1240!important;}
+.size-btn{border-radius:999px;}
+.badge-red{background:var(--c1);color:#fff;}
+.search-box:focus-within{border-color:var(--c1);}
+.card{border-radius:24px;overflow:hidden;transition:transform .25s var(--spring),box-shadow .25s;}
+.card:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 14px 30px rgba(255,46,147,.18);}
+.card:nth-child(4n+1) .img-wrap{background:#FFE1EE;}.card:nth-child(4n+2) .img-wrap{background:#DFF8FA;}
+.card:nth-child(4n+3) .img-wrap{background:#FFF3C4;}.card:nth-child(4n+4) .img-wrap{background:#EDE4FF;}
+#loading-screen{background:linear-gradient(160deg,#FF2E93,#FF8A00 45%,#8B5CF6);}
+.load-logo-wrap{background:conic-gradient(var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c1));}
+.load-wordmark.gothic-brand{background:none;-webkit-text-fill-color:#fff;color:#fff;}
+.site-footer{background:linear-gradient(180deg,transparent,rgba(255,46,147,.08));}
 </style>
 </head>
 <body>
@@ -1184,7 +1218,7 @@ function initGlass(){
 
 // ══ INICIO ══
 if(CONFIG.demo)addEventListener('storage',e=>{if(e.key===CONFIG.demo.dbKey)location.reload();});   // cambios hechos en la app demo
-document.addEventListener('DOMContentLoaded',()=>{applyTheme(document.documentElement.getAttribute('data-theme')||'dark');applyConfig();bannerDemo();buildCatChips();document.getElementById('sizes-label-text').textContent=TXT_TALLAS;initGlass();fetchProducts();updateCartUI();updateWishlistUI();});
+document.addEventListener('DOMContentLoaded',()=>{applyTheme(document.documentElement.getAttribute('data-theme')||'light');applyConfig();bannerDemo();buildCatChips();document.getElementById('sizes-label-text').textContent=TXT_TALLAS;initGlass();fetchProducts();updateCartUI();updateWishlistUI();});
 </script>
 </body>
 </html>
